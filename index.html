@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rally • Outreach planner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f9f8f4;color:#24213b;font:16px/1.45 system-ui,sans-serif;max-width:880px;padding:0 5% 40px}
+header,section,article,nav,footer,.actions{display:flex;align-items:center;gap:12px}
+header,section,footer{justify-content:space-between}
+header{padding:22px 0}
+strong{font-size:25px;letter-spacing:-1px}
+strong span{color:#6444c7}
+small,footer,p{font-size:14px;color:#625f72}
+.hero{background:#34265f;border-radius:24px;position:relative;overflow:hidden;color:white;padding:27px}
+svg{position:absolute;right:0;bottom:0;width:48%}
+h1{font-size:clamp(25px,5vw,36px);letter-spacing:-1px;margin:6px 0}
+.hero div{position:relative}
+.hero b{font-size:12px;letter-spacing:1.8px;color:#e3d9ff}
+progress{display:block;width:49%;height:9px;margin:18px 0 8px;appearance:none;border:0;background:#675491;border-radius:10px;overflow:hidden}
+progress::-webkit-progress-bar{background:#675491}
+progress::-webkit-progress-value{background:#ffbc79}
+progress::-moz-progress-bar{background:#ffbc79}
+output{font-size:14px}
+h2{letter-spacing:-.7px;font-size:23px}
+section{margin-top:12px}
+button,input,select{font:inherit;color:inherit;border:1px solid #dedbe4;background:white;border-radius:12px;padding:11px;min-height:44px;max-width:100%}
+button{cursor:pointer;font-size:14px;font-weight:650}
+button:hover{filter:brightness(.94)}
+.primary,[aria-pressed=true]{background:#5937b6;color:white;border-color:#5937b6}
+nav{gap:6px;margin-bottom:18px}
+nav button{border-radius:24px;padding:9px 15px}
+article{background:white;border:1px solid #e7e4df;border-radius:18px;margin:10px 0;padding:17px}
+article div{flex:1;min-width:0;overflow-wrap:anywhere}
+article p{margin:3px 0}
+article small{color:#6548ac;font-weight:600;font-size:13px}
+.late{color:#a73b29}
+.done b{text-decoration:line-through;color:#716d7c}
+.check{border-radius:50%;padding:0;width:44px;color:#5133ad;background:#f1edff;border-color:#ded6ff;font-size:21px}
+.done .check{background:#266453;color:white}
+footer{margin-top:22px;flex-wrap:wrap}
+.link{border:0;background:transparent;color:#5937b6;padding:6px}
+dialog{width:min(420px,94%);border:0;border-radius:20px;padding:24px;color:inherit}
+dialog::backdrop{background:#1c123977}
+label{display:block;margin:14px 0;font-weight:600}
+input,select{display:block;width:100%;font-weight:400;margin-top:5px}
+.actions{justify-content:flex-end;flex-wrap:wrap}
+#remove{margin-right:auto;color:#993d32}
+@media(max-width:520px){body{padding:0 4% 24px}.hero{padding:20px}.hero svg{width:43%}article{gap:9px;padding:12px}nav button{padding:8px 12px}h2{font-size:21px}}
+</style>
+<header><strong><span>✳</span> Rally</strong><small>Detroit • Demo workspace</small></header>
+<main>
+<div class="hero">
+<svg viewBox="0 0 320 190" aria-hidden="true">
+<circle cx="205" cy="123" r="91" fill="#ffbd78"/>
+<path fill="#a48bec" d="M20 190v-60h25V93h22v22h26V70h9V56h12v14h10v75h34v-30h28v35h50V80h29v37h18V64h25v126Z"/>
+<path fill="#6444b4" d="M0 190l67-54 49 36 54-55 57 43 55-40 38 30v40"/>
+<path fill="#f69477" d="M128 190v-61l49-39 49 39v61Z"/>
+<path fill="#fff0c8" d="M170 190v-29a12 12 0 0 1 24 0v29M142 136h12v17h-12m54-17h12v17h-12"/>
+<path stroke="#302458" fill="none" stroke-width="9" d="M117 136l60-49 60 49"/>
+<path stroke="#34265f" fill="none" stroke-width="3" d="M165 53q9-2 14 6 4-9 13-9m2-13q8-2 11 5 5-7 11-7"/>
+<path fill="#79c9a7" d="M245 190q-39-51-14-52t25 30q4-72 29-66t-13 66q42-42 48-14v36M46 190q-23-42-3-42t25 27q0-65 28-53t-9 68"/>
+</svg>
+<div><b id="today"></b><h1>Outreach planner</h1><progress id="bar" aria-label="Completed follow-ups"></progress><output id="summary"></output></div>
+</div>
+<section><h2>Follow-ups</h2><button class="primary" id="add">＋ Add task</button></section>
+<nav aria-label="Filter tasks"><button aria-pressed="true">Open</button><button>Due today</button><button>Done</button></nav>
+<div id="list"></div>
+<footer><span id="storage">Demo data • Saved on this device</span><button class="link" id="reset">Reset demo</button></footer>
+</main>
+<dialog id="editor" aria-labelledby="heading">
+<form id="form">
+<h2 id="heading"></h2>
+<p>Use fictional details only. Skip private contact information.</p>
+<label>Task<input required pattern=".*\S.*" maxlength="80" id="title" placeholder="Confirm meeting space"></label>
+<label>Group or alias<input required pattern=".*\S.*" maxlength="45" id="group" placeholder="West Side team"></label>
+<label>Method<select id="method"><option>Call</option><option>Text</option><option>Email</option><option>Meet</option></select></label>
+<label>Due date<input required type="date" min="1000-01-01" max="9999-12-31" id="due"></label>
+<div class="actions"><button type="button" id="remove" class="link">Delete</button><button type="button" id="cancel">Cancel</button><button class="primary">Save task</button></div>
+</form></dialog>
+<script>
+const $ = id => document.getElementById(id)
+const key = 'rally.tasks.v1'
+const fields = ['title','group','method','due']
+function day(offset=0){
+  const date = new Date()
+  date.setDate(date.getDate()+offset)
+  return [date.getFullYear(),date.getMonth()+1,date.getDate()].map(n=>String(n).padStart(2,'0')).join('-')
+}
+function examples(){
+  return [
+    ['Confirm rides to town hall','East Side team','Call',0],
+    ['Share the meeting agenda','Block captains','Email',0],
+    ['Check volunteer availability','Food pantry crew','Text',1],
+    ['Reserve the community room','Library team','Meet',-1,true]
+  ].map(([title,group,method,offset,done=false])=>({title,group,method,due:day(offset),done}))
+}
+function visible(tasks,filter,today){
+  return tasks.filter(t=>filter==='Done'?t.done:!t.done && (filter==='Open'||t.due===today))
+              .sort((a,b)=>a.due.localeCompare(b.due))
+}
+function load(){
+  try {return JSON.parse(localStorage.getItem(key)) ?? examples()}
+  catch {return examples()}
+}
+let tasks=load(), filter='Open', editing=null
+function save(){
+  try {localStorage.setItem(key,JSON.stringify(tasks))}
+  catch {$('storage').textContent='Storage blocked • Changes last until reload'}
+  render()
+}
+function element(tag,text,style=''){
+  const el=document.createElement(tag)
+  el.textContent=text
+  el.className=style
+  return el
+}
+function render(){
+  const today=day()
+  $('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}).toUpperCase()
+  const count=tasks.filter(t=>t.done).length
+  $('bar').max=tasks.length||1
+  $('bar').value=count
+  $('summary').textContent=count+' of '+tasks.length+' completed'
+  document.querySelectorAll('nav button').forEach(btn=>{
+    btn.setAttribute('aria-pressed',btn.textContent===filter)
+    btn.onclick=()=>{filter=btn.textContent; render()}
+  })
+  const list=$('list')
+  list.replaceChildren()
+  for(const task of visible(tasks,filter,today)){
+    const row=element('article','',task.done?'done':'')
+    const check=element('button',task.done?'↶':'✓','check')
+    check.setAttribute('aria-label',(task.done?'Reopen ':'Complete ')+task.title)
+    check.onclick=()=>{task.done=!task.done;save()}
+    const info=element('div','')
+    const late=!task.done && task.due<today
+    const date=task.due===today?'Today':task.due===day(1)?'Tomorrow':new Date(task.due+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+    info.append(element('b',task.title),element('p',task.method+' · '+task.group),
+      element('small',task.done?'Completed':(late?'Overdue · ':'')+date,late?'late':''))
+    const edit=element('button','Edit','link')
+    edit.onclick=()=>openForm(task)
+    row.append(check,info,edit)
+    list.append(row)
+  }
+  if(!list.children.length) list.append(element('p',filter==='Done'?'No completed tasks yet.':filter==='Open'?'All caught up.':'No open tasks due today.'))
+}
+function openForm(task){
+  editing=task
+  $('heading').textContent=task?'Edit follow-up':'New follow-up'
+  $('remove').hidden=!task
+  const values=task||{title:'',group:'',method:'Call',due:day()}
+  fields.forEach(id=>$(id).value=values[id])
+  $('editor').showModal()
+}
+$('add').onclick=()=>openForm(null)
+$('cancel').onclick=()=>$('editor').close()
+$('form').onsubmit=e=>{
+  e.preventDefault()
+  const task=editing||{done:false}
+  fields.forEach(id=>task[id]=$(id).value.trim())
+  if(!editing) tasks.unshift(task)
+  filter=task.done?'Done':'Open'
+  $('editor').close()
+  save()
+}
+$('remove').onclick=()=>{
+  if(confirm('Delete this task?')){
+    tasks=tasks.filter(t=>t!==editing)
+    $('editor').close()
+    save()
+  }
+}
+$('reset').onclick=()=>{
+  if(confirm('Replace all tasks with the original demo data?')){
+    tasks=examples()
+    filter='Open'
+    save()
+  }
+}
+window.addEventListener('focus',render)
+save()
+</script>
+</html>
