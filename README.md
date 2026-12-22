@@ -1,24 +1,31 @@
-# Rally | Outreach planner
+# Rally 2.0 · Community outreach planner
 
-A mobile-first web prototype for grassroots organizers. After a neighborhood meeting, an organizer can record who needs a follow-up, how to reach them and when to act.
+[Open the live demo](https://rally-fieldbook.jayrxg.chatgpt.site/) · [Download the project](https://github.com/javismv-blip/Rally2.0/archive/refs/heads/main.zip)
 
-## Try it
+Rally helps a neighborhood organizer turn meeting commitments into follow-ups, plan the next event and track who attended. The mobile interface supports English and Spanish, light and dark themes, and reduced motion.
 
-Open index.html in a modern browser. For consistent storage, serve this folder with `python3 -m http.server 8000` and open http://localhost:8000.
+## Try it in one minute
 
-1. Choose **Due today** and complete **Confirm rides to town hall**.
-2. Open **Done** and use the arrow to reopen the task.
-3. Add a follow-up, change its date and refresh. The edit should persist if browser storage is enabled.
-4. **Reset demo** restores the four examples and clears your edits.
+1. Open **Due today**, complete **Confirm rides to town hall** and watch the completed count change. **Done** lets you reopen a task.
+2. Select **Calls** in the outreach chart to see the matching tasks. Switch between open and completed calls.
+3. Under **Volunteers**, add a fictional contact and choose their availability.
+4. Open **Events**, create a meeting with a venue and local time, and select **Take attendance**. Check in your volunteer, save, then look at their **Attended** count.
+5. Select **ES** to switch to Spanish. Your own entries keep their original wording. **Reset demo** replaces all local records with fictional examples.
 
-## Design
+## Run locally
 
-All HTML, CSS, SVG and JavaScript are in one file. No build or API keys. The day function uses local calendar dates so a late-night task stays on the intended day. The visible function sorts a filtered copy so switching tabs leaves the underlying records intact. The render function writes user input using textContent.
+Download and extract the ZIP, then open `index.html` in a modern desktop browser. No build or dependencies are required. For consistent storage and service-worker support, run `python3 -m http.server 8000` from the extracted folder and visit http://localhost:8000/.
 
-Run `node --test planner.test.js` with Node 20+ to test filtering and sorting.
+For offline use, open the hosted app or localhost while online. Wait for **Offline ready** before disconnecting. The service worker caches the app shell where supported. Direct file opening does not register a service worker. Clearing site data removes local records and the cache.
 
-## Scope
+## Implementation and checks
 
-Use fictional data only. Browser storage is local, unencrypted and can be cleared. There are no accounts, team sync, outgoing messages or automated reminders. Before piloting with real organizers, validate the workflow with them and design authenticated access, consent and deletion controls.
+- `index.html` contains the responsive layout, inline SVG artwork and JavaScript. Each event stores volunteer IDs. Participation totals are computed from the attendance lists, so correcting a check-in updates the profile automatically.
+- `sw.js` fetches the latest app online and falls back to the cached page on network failure.
+- Run `node --test planner.test.js` with Node 20+ to check filtering, sorting, participation, chart totals, migration and the offline fallback.
 
-This independent portfolio prototype was created with AI assistance. It is unaffiliated with any employer.
+## Privacy and scope
+
+Use fictional information only. Records stay in unencrypted browser storage on one device. This prototype does not synchronize devices, send messages, or provide team accounts. It uses local calendar dates and times. Before handling real volunteer data, a team would need consent, access controls, retention rules and secure storage.
+
+Independent portfolio project developed with AI assistance. No affiliation with or endorsement by an employer.
